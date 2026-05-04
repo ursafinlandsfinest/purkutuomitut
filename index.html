@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purkutuomitut — Suomen hävitetty rakennusperintö</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0b09;
+    --surface: #141310;
+    --surface2: #1c1a17;
+    --border: #2a2720;
+    --red: #c0392b;
+    --red-dim: #7a1e15;
+    --amber: #d4840a;
+    --text: #e8e0d0;
+    --text-muted: #7a7060;
+    --text-mid: #a89880;
+    --tape: #f5c518;
+    --green: #2d6a2d;
+    --green-text: #7ec87e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .tape-top {
+    background: var(--tape);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-align: center;
+    padding: 6px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .tape-scroll {
+    display: inline-block;
+    animation: scroll-tape 30s linear infinite;
+  }
+  @keyframes scroll-tape {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  header {
+    padding: 80px 40px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .overline {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .overline::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  h1 em { font-style: italic; color: var(--red); }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--text-mid);
+    max-width: 540px;
+    line-height: 1.8;
+    margin-top: 24px;
+  }
+
+  .header-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-mid);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--text-muted); color: var(--text); }
+  .btn.primary {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+  .btn.primary:hover { background: #a02d21; border-color: #a02d21; }
+
+  .stats {
+    display: flex;
+    gap: 48px;
+    padding: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+  }
+  .stat-num.red { color: var(--red); }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .filters {
+    padding: 24px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--text-muted); color: var(--text); }
+  .filter-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .search-wrap { margin-left: auto; }
+  .search-wrap input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 7px 14px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input::placeholder { color: var(--text-muted); }
+  .search-wrap input:focus { border-color: var(--text-muted); }
+
+  .count-display {
+    padding: 16px 40px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .count-display span { color: var(--text-mid); }
+
+  /* GRID */
+  .grid {
+    padding: 24px 40px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  /* CARD */
+  .card {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .card:hover { background: var(--surface); }
+
+  /* IMAGE */
+  .card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(30%);
+    transition: filter 0.3s;
+  }
+  .card:hover .card-img { filter: grayscale(0%); }
+
+  .card-img-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+  .card-img-placeholder:hover { background: #222018; color: var(--text-mid); }
+  .placeholder-icon {
+    width: 28px; height: 28px;
+    border: 1px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .card-body { padding: 20px 22px 18px; flex: 1; display: flex; flex-direction: column; }
+
+  .card-status {
+    position: absolute;
+    top: 0; right: 0;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    font-family: 'Space Mono', monospace;
+    z-index: 1;
+  }
+  .card-status.demolished { background: var(--red-dim); color: #ffaaa0; }
+  .card-status.pending { background: #1a1500; color: var(--tape); }
+  .card-status.saved { background: #0a1a0a; color: var(--green-text); }
+
+  .card-year {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+  .card-location {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .card-location::before { content: '▸'; color: var(--red); font-size: 8px; }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .card-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .card-tag strong { color: var(--text-mid); font-weight: 400; }
+
+  .card-source {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .card.demolished-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 18px,
+      rgba(192,57,43,0.04) 18px, rgba(192,57,43,0.04) 19px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    display: block;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px; right: 28px;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'Space Mono', monospace;
+    line-height: 1;
+  }
+  .lightbox-close:hover { color: var(--text); }
+  .lightbox-caption {
+    position: absolute;
+    bottom: 28px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* LOADING / ERROR */
+  .loading, .error {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 2;
+  }
+  .error { color: #c0392b; }
+  .loading-dot {
+    display: inline-block;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .no-results {
+    display: none;
+    padding: 60px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    max-width: 520px;
+  }
+  .footer-text a { color: var(--text-mid); text-decoration: none; border-bottom: 1px solid var(--border); }
+  .footer-text a:hover { border-color: var(--text-mid); }
+  .footer-note { font-size: 11px; color: var(--text-muted); text-align: right; }
+
+  @media (max-width: 600px) {
+    header, .stats, .filters, .grid, .count-display, footer { padding-left: 18px; padding-right: 18px; }
+    h1 { font-size: 38px; }
+    .search-wrap { width: 100%; margin-left: 0; }
+    .search-wrap input { width: 100%; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="tape-top">
+  <span class="tape-scroll">
+    ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO &nbsp;&nbsp;&nbsp;
+    ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO ⬛ PURKUTUOMIO &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<header>
+  <div class="overline">Rakennusperintö — dokumentaatio</div>
+  <h1>Purku<em>tuomitut</em></h1>
+  <p class="subtitle">
+    Rekisteri Suomen julkisista rakennuksista, jotka ovat saaneet purkutuomion. Käy katsomassa, ota kuva — ennen kuin rakennus katoaa.
+  </p>
+  <div class="header-actions">
+    <!-- VAIHDA: oman repon GitHub Issues -osoite -->
+    <a href="https://github.com/KÄYTTÄJÄNIMI/purkutuomitut/issues/new?template=uusi-kohde.md&title=Uusi+kohde%3A+" class="btn primary" target="_blank">
+      + Ilmoita uusi kohde
+    </a>
+    <a href="https://github.com/KÄYTTÄJÄNIMI/purkutuomitut" class="btn" target="_blank">
+      GitHub
+    </a>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num red" id="stat-total">–</span>
+    <span class="stat-label">rakennusta rekisterissä</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="stat-demolished">–</span>
+    <span class="stat-label">jo purettu</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="stat-pending">–</span>
+    <span class="stat-label">purkua odottaa</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="stat-saved">–</span>
+    <span class="stat-label">pelastettu</span>
+  </div>
+</div>
+
+<div class="filters">
+  <span class="filter-label">Kaupunki</span>
+  <button class="filter-btn active" data-city="all">Kaikki</button>
+  <button class="filter-btn" data-city="Helsinki">Helsinki</button>
+  <button class="filter-btn" data-city="Tampere">Tampere</button>
+  <button class="filter-btn" data-city="Turku">Turku</button>
+  <button class="filter-btn" data-city="Oulu">Oulu</button>
+  <button class="filter-btn" data-city="Muut">Muut</button>
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Hae rakennuksen nimeä...">
+  </div>
+</div>
+
+<div class="count-display" id="count-display"></div>
+
+<div id="loading" class="loading">
+  Ladataan kohteita<span class="loading-dot">...</span>
+</div>
+<div id="error" class="error" style="display:none"></div>
+<div class="grid" id="grid" style="display:none"></div>
+<div class="no-results" id="no-results">Ei hakutuloksia.</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<footer>
+  <div class="footer-text">
+    Tämä sivusto dokumentoi Suomen julkisia rakennuksia, joille on myönnetty purkutuomio.<br>
+    Tiedot perustuvat yhteisön ilmoituksiin, kuntien rakennusvalvonnan tiedotteisiin sekä median uutisointiin.<br><br>
+    Tietoja puuttuu tai on virheellisiä?
+    <a href="https://github.com/KÄYTTÄJÄNIMI/purkutuomitut/issues" target="_blank">Avaa Issue GitHubissa</a>
+    tai lähetä Pull Request muokkaamalla
+    <a href="https://github.com/KÄYTTÄJÄNIMI/purkutuomitut/blob/main/data.json" target="_blank">data.json</a>-tiedostoa.
+  </div>
+  <div class="footer-note">
+    Päivitetty automaattisesti<br>
+    GitHubin tietokannasta
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// VAIHDA TÄMÄ: oman repon tiedot
+// ============================================================
+const REPO_USER = 'KÄYTTÄJÄNIMI';
+const REPO_NAME = 'purkutuomitut';
+// ============================================================
+
+const DATA_URL = `https://raw.githubusercontent.com/${REPO_USER}/${REPO_NAME}/main/data.json`;
+const BASE_URL = `https://raw.githubusercontent.com/${REPO_USER}/${REPO_NAME}/main/`;
+
+let allBuildings = [];
+let currentCity = 'all';
+let currentSearch = '';
+
+const MAJOR_CITIES = ['Helsinki','Tampere','Turku','Oulu','Espoo','Vantaa'];
+
+function statusLabel(s) {
+  return { demolished:'Purettu', pending:'Purkua odottaa', saved:'Pelastettu' }[s] || s;
+}
+
+function imgSrc(path) {
+  if (!path) return null;
+  if (path.startsWith('http')) return path;
+  return BASE_URL + path;
+}
+
+function renderCard(b) {
+  const card = document.createElement('div');
+  card.className = 'card' + (b.status === 'demolished' ? ' demolished-card' : '');
+
+  const src = imgSrc(b.image);
+  let imgHtml;
+  if (src) {
+    imgHtml = `<img class="card-img" src="${src}" alt="${b.name}" loading="lazy"
+      onerror="this.parentNode.innerHTML=noImgHtml()" 
+      onclick="openLightbox('${src}','${b.name.replace(/'/g,"\\'")} — ${b.city}')" 
+      style="cursor:zoom-in">`;
+  } else {
+    const issueTitle = encodeURIComponent(`Kuva: ${b.name}`);
+    const issueBody = encodeURIComponent(`Haluaisin lisätä kuvan kohteelle: **${b.name}** (${b.city})\n\nKuvan lähde / linkki:\n`);
+    imgHtml = `<a class="card-img-placeholder" 
+      href="https://github.com/${REPO_USER}/${REPO_NAME}/issues/new?title=${issueTitle}&body=${issueBody}"
+      target="_blank" title="Lisää kuva">
+      <div class="placeholder-icon">+</div>
+      <span>Lisää kuva</span>
+    </a>`;
+  }
+
+  card.innerHTML = `
+    ${imgHtml}
+    <div class="card-body">
+      <div class="card-status ${b.status}">${statusLabel(b.status)}</div>
+      <div class="card-year">Purkutuomio ${b.year_verdict}</div>
+      <div class="card-name">${b.name}</div>
+      <div class="card-location">${b.address || b.city}</div>
+      <div class="card-desc">${b.desc}</div>
+      <div class="card-meta">
+        ${b.type ? `<div class="card-tag">Tyyppi <strong>${b.type}</strong></div>` : ''}
+        ${b.year_built ? `<div class="card-tag">Rakennettu <strong>${b.year_built}</strong></div>` : ''}
+        ${b.architect ? `<div class="card-tag">Ark. <strong>${b.architect}</strong></div>` : ''}
+      </div>
+      ${b.source ? `<div class="card-source">Lähde: ${b.source}</div>` : ''}
+    </div>
+  `;
+  return card;
+}
+
+function noImgHtml() {
+  return `<div class="card-img-placeholder" style="cursor:default">
+    <div class="placeholder-icon" style="font-size:12px">?</div>
+    <span>Kuvaa ei löydy</span>
+  </div>`;
+}
+window.noImgHtml = noImgHtml;
+
+function openLightbox(src, caption) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+}
+window.openLightbox = openLightbox;
+
+document.getElementById('lightbox-close').onclick = () =>
+  document.getElementById('lightbox').classList.remove('open');
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+});
+
+function updateStats(data) {
+  document.getElementById('stat-total').textContent = data.length;
+  document.getElementById('stat-demolished').textContent = data.filter(b => b.status === 'demolished').length;
+  document.getElementById('stat-pending').textContent = data.filter(b => b.status === 'pending').length;
+  document.getElementById('stat-saved').textContent = data.filter(b => b.status === 'saved').length;
+}
+
+function render() {
+  const filtered = allBuildings.filter(b => {
+    const cityMatch = currentCity === 'all' ||
+      (currentCity === 'Muut' ? !MAJOR_CITIES.includes(b.city) : b.city === currentCity);
+    const q = currentSearch.toLowerCase();
+    const searchMatch = !q ||
+      (b.name||'').toLowerCase().includes(q) ||
+      (b.city||'').toLowerCase().includes(q) ||
+      (b.address||'').toLowerCase().includes(q);
+    return cityMatch && searchMatch;
+  });
+
+  const grid = document.getElementById('grid');
+  const noResults = document.getElementById('no-results');
+  grid.innerHTML = '';
+
+  if (filtered.length === 0) {
+    noResults.style.display = 'block';
+    grid.style.display = 'none';
+  } else {
+    noResults.style.display = 'none';
+    grid.style.display = 'grid';
+    filtered.forEach(b => grid.appendChild(renderCard(b)));
+  }
+  document.getElementById('count-display').innerHTML =
+    `<span>${filtered.length}</span> / ${allBuildings.length} rakennusta näkyvissä`;
+}
+
+async function loadData() {
+  try {
+    const res = await fetch(DATA_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    allBuildings = data;
+    updateStats(data);
+    document.getElementById('loading').style.display = 'none';
+    render();
+  } catch (err) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('error').style.display = 'block';
+    document.getElementById('error').innerHTML =
+      `Tietoja ei voitu ladata.<br><small style="color:var(--text-muted)">${err.message}</small><br><br>
+      <small>Varmista että olet vaihtanut REPO_USER ja REPO_NAME muuttujat oikein tiedoston alaosassa.</small>`;
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCity = btn.dataset.city;
+    render();
+  });
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  render();
+});
+
+loadData();
+</script>
+</body>
+</html>

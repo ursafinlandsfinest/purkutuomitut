@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hartwall-arena-2023",
+    "name": "Hartwall Arena",
+    "city": "Helsinki",
+    "address": "Areenakuja 1, Pasila, Helsinki",
+    "lat": 60.2055,
+    "lng": 24.9296,
+    "year_built": 1997,
+    "year_verdict": 2023,
+    "type": "Viihdeareena",
+    "architect": "Helin & Siitonen",
+    "status": "pending",
+    "image": "images/hartwall-arena.jpg",
+    "desc": "Jäähalli ja konserttiareenan purkaminen on hyväksytty Pasilan alueen laajan uudisrakentamishankkeen tieltä. Rakennus on toiminut kolmen vuosikymmenen ajan Helsingin merkittävimpänä tapahtumapaikkana.",
+    "source": "Helsingin Sanomat 12.3.2023"
+  },
+  {
+    "id": "seinajoki-linja-autoasema-2017",
+    "name": "Seinäjoen linja-autoasema",
+    "city": "Seinäjoki",
+    "address": "Torikeskus, Seinäjoki",
+    "lat": 62.7908,
+    "lng": 22.8342,
+    "year_built": 1968,
+    "year_verdict": 2017,
+    "type": "Liikennerakennus",
+    "architect": "Alvar Aalto",
+    "status": "demolished",
+    "image": null,
+    "desc": "Alvar Aallon suunnittelema bussiasema purettiin kauppakeskuksen laajentamisen tieltä. Päätös herätti kansainvälistä kritiikkiä arkkitehtuuripiireissä.",
+    "source": "YLE 4.5.2017"
+  },
+  {
+    "id": "toolo-kisahalli-2019",
+    "name": "Töölön kisahalli",
+    "city": "Helsinki",
+    "address": "Paavo Nurmen tie 1, Töölö, Helsinki",
+    "lat": 60.1872,
+    "lng": 24.9267,
+    "year_built": 1940,
+    "year_verdict": 2019,
+    "type": "Urheiluhalli",
+    "architect": "Yrjö Lindegren & Toivo Jäntti",
+    "status": "demolished",
+    "image": null,
+    "desc": "Olympialaisia varten rakennettu historiallinen kisahalli purettiin 2019 Töölön alueen saneerauksen yhteydessä.",
+    "source": "Helsingin kaupunki, rakennusvalvonta 2019"
+  }
+]
